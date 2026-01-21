@@ -1,0 +1,67 @@
+{% extends 'main.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    
+{% block content %}
+<div class="title">
+    <h1>SEARCH FOR <span class="bold"> PROJECTS</span></h1>
+</div>
+<div>
+    <form>
+        <div class="search">
+            <input class="search_input" placeholder="Search for project title"></input>
+            <div><button class="search_btn">Search</Search></button></div>
+    </div>
+    </form>
+</div>
+<div class="projectContainer">
+    {% for x in value %}
+    <a href="{% url 'project' x.id %}">
+    <div class="Projectcard">
+        
+        <div><img class="projectImage" src="{{ x.ProjectImage.url }}" alt=""></div>
+        <div class="ProjectTitle">{{x.title}}</div>
+        <div class="update">
+            <a href="{% url 'updateProject' x.id %}">Edit</a>
+            <a href="{% url 'deleteproject' x.id %}">Delete</a>
+        </div>
+    </div>
+    </a>
+        {% endfor %}
+
+</div>
+    {% endblock content %}
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+<!-- 
+    <a create_project href="create_project">create_project </a>
+    <hr>
+    <ul>
+        {% for i in value %}
+            <li><a href="{% url 'project' i.id %}">{{i.title}}</a> -- {{i.description}} -- <a href="{% url 'updateproject' i.id %}">Edit</a> -- <a href="{% url 'deleteproject' i.id %}">Delete</a></li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+

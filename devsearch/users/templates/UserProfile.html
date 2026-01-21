@@ -1,0 +1,20 @@
+{% block content %}
+<div>
+<div>{{ profile.name }}</div>
+<div>{{ profile.email }}</div>
+<div>{{ profile.bio }}</div>
+{% if profile.profile_image %}
+        <img class="Profile_image" src="{{ profile.profile_image.url }}" alt="">
+    {% else %}
+        <img class="Profile_image" src="/media/profiles/default_user.png" alt="">
+    {% endif %}<div>Projects</div>
+{% for x in profile.project_set.all %}
+<div>{{x.title}}</div>
+
+{% endfor %}
+</div>
+{% endblock content %}
+
+
+
+

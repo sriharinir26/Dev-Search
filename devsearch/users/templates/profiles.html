@@ -1,0 +1,23 @@
+{% extends 'main.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<p>Profile</p>
+{% for x in profiles %}
+<a href="{% url 'user-profile' x.id %}">
+    <div>
+        <img style="width: 20vw;" src="{{x.profile_image.url}}">
+        <div>{{x.name}}</div>
+        {% for x in x.skill_set.all %}
+            <div>{{x}}</div>
+        {% endfor %}
+        <div>{{x.email}}</x>
+        <i class="fa-brands fa-linkedin fa-lg" style="color: #0091ff;">
+        </div>
+    </div>
+</a>
+
+{% endfor %}
+{% endblock content %}
